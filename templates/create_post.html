@@ -1,0 +1,152 @@
+{% extends "base.html" %} {% block title %}Create Post - Facebook Page Manager{%
+endblock %} {% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title">
+          <i class="fas fa-edit me-2"></i>Create a New Post
+        </h2>
+        <p class="text-muted">Compose a new post for your Facebook page</p>
+
+        <form
+          method="POST"
+          action="{{ url_for('create_post') }}"
+          enctype="multipart/form-data"
+        >
+          <div class="mb-3">
+            <label for="message" class="form-label">Post Content</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="What would you like to share?"
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="media" class="form-label"
+              >Add Media (Image or Video)</label
+            >
+            <input
+              type="file"
+              class="form-control"
+              id="media"
+              name="media"
+              accept="image/*,video/*"
+            />
+            <div class="form-text">
+              Supported formats: JPG, PNG, GIF for images; MP4, MOV for videos
+              (max 1GB)
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="schedule_post"
+                name="schedule_post"
+              />
+              <label class="form-check-label" for="schedule_post">
+                Schedule this post
+              </label>
+            </div>
+          </div>
+
+          <div id="schedule_fields" class="mb-3" style="display: none">
+            <div class="row">
+              <div class="col-md-6">
+                <label for="schedule_date" class="form-label">Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="schedule_date"
+                  name="schedule_date"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="schedule_time" class="form-label">Time</label>
+                <input
+                  type="time"
+                  class="form-control"
+                  id="schedule_time"
+                  name="schedule_time"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a
+              href="{{ url_for('dashboard') }}"
+              class="btn btn-outline-secondary"
+            >
+              <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-paper-plane me-1"></i> Publish Post
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const scheduleCheckbox = document.getElementById("schedule_post");
+    const scheduleFields = document.getElementById("schedule_fields");
+
+    if (scheduleCheckbox && scheduleFields) {
+      scheduleCheckbox.addEventListener("change", function () {
+        scheduleFields.style.display = this.checked ? "block" : "none";
+      });
+    }
+
+    const mediaInput = document.getElementById("media");
+    if (mediaInput) {
+      mediaInput.addEventListener("change", function (e) {
+        if (this.files && this.files[0]) {
+          const file = this.files[0];
+          const reader = new FileReader();
+
+          let previewContainer = document.getElementById("media_preview");
+          if (!previewContainer) {
+            previewContainer = document.createElement("div");
+            previewContainer.id = "media_preview";
+            previewContainer.className = "mb-3";
+            mediaInput.parentNode.appendChild(previewContainer);
+          }
+
+          previewContainer.innerHTML = "";
+
+          if (file.type.startsWith("image/")) {
+            reader.onload = function (e) {
+              const img = document.createElement("img");
+              img.src = e.target.result;
+              img.className = "img-fluid rounded";
+              img.style.maxHeight = "200px";
+              previewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+          } else if (file.type.startsWith("video/")) {
+            reader.onload = function (e) {
+              const video = document.createElement("video");
+              video.src = e.target.result;
+              video.controls = true;
+              video.className = "img-fluid rounded";
+              video.style.maxHeight = "200px";
+              previewContainer.appendChild(video);
+            };
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

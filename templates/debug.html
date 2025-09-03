@@ -1,0 +1,62 @@
+{% extends "base.html" %} {% block title %}Debug - Facebook Page Manager{%
+endblock %} {% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title">
+          <i class="fas fa-bug me-2"></i>Debug Information
+        </h2>
+        <p class="text-muted">
+          Debug information for page: {{ page_name }} (ID: {{ page_id }})
+        </p>
+
+        <div class="mb-3">
+          <h4>Session Data</h4>
+          <pre class="bg-light p-3">{{ session | tojson(indent=2) }}</pre>
+        </div>
+
+        <div class="mb-3">
+          <h4>API Endpoints</h4>
+          <div class="list-group">
+            <a
+              href="/debug/posts"
+              class="list-group-item list-group-item-action"
+              target="_blank"
+            >
+              <i class="fas fa-external-link-alt me-2"></i>Test API Endpoints
+              (JSON)
+            </a>
+            <a
+              href="https://developers.facebook.com/tools/explorer/"
+              class="list-group-item list-group-item-action"
+              target="_blank"
+            >
+              <i class="fas fa-external-link-alt me-2"></i>Facebook Graph API
+              Explorer
+            </a>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h4>Common Issues</h4>
+          <div class="alert alert-info">
+            <h5>Why can't I see my posts?</h5>
+            <ul class="mb-0">
+              <li>
+                Your app might not have the
+                <code>pages_read_engagement</code> permission
+              </li>
+              <li>The access token might not have the required scopes</li>
+              <li>The page might have restrictions that prevent API access</li>
+              <li>
+                Your app might not be approved for all required permissions
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
